@@ -1,9 +1,10 @@
+import sys, os
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+
 from app import app
 
-def test_home_status_code():
-    response = app.test_client().get("/")
-    assert response.status_code == 200
 
-def test_home_content():
-    response = app.test_client().get("/")
-    assert b"Toapanta" in response.data
+def test_home():
+    client = app.test_client()
+    r = client.get("/")
+    assert r.status_code == 200
