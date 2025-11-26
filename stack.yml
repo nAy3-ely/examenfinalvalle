@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    image: ghcr.io/nay3-ely/examenfinalvalle:toapanta-1.0.5
+    deploy:
+      replicas: 1
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.toapanta.entrypoints=http"
+        - "traefik.http.routers.toapanta.rule=Host(`toapanta.byronrm.com`)"
+        - "traefik.http.middlewares.toapanta-https-redirect.redirectscheme.scheme=https"
+        - "traefik.http.routers.toapanta.middlewares=toapanta-https-redirect"
+
+        - "traefik.http.routers.toapanta-secure.entrypoints=https"
+        - "traefik.http.routers.toapanta-secure.rule=Host(`toapanta.byronrm.com`)"
+        - "traefik.http.routers.toapanta-secure.tls=true"
+        - "traefik.http.routers.toapanta-secure.tls.certresolver=http"
+        - "traefik.http.routers.toapanta-secure.service=toapanta"
+
+        - "traefik.http.services.toapanta.loadbalancer.server.port=5000"
+        - "traefik.docker.network=traefik-public"
+    networks:
+      - traefik-public
+
+networks:
+  traefik-public:
+    external: true
